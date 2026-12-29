@@ -4,12 +4,12 @@ function image_cam($id, $title, $url)
     $id_attr = htmlspecialchars($id, ENT_QUOTES);
     $title_attr = htmlspecialchars($title, ENT_QUOTES);
     $separator = str_contains($url, '?') ? '&' : '?';
-    $src_attr = htmlspecialchars($url . $separator . 'rand=' . time(), ENT_QUOTES);
+    $src_js = json_encode($url . $separator . 'rand=');
     echo <<<EOF
 <div id="{$id_attr}_wrapper" class="cam">
     <img alt="Webcam $title_attr" title="$title_attr"
-         src="$src_attr"
          onerror="this.parentElement.style.display = 'none';"/>
+    <script>document.currentScript.previousElementSibling.src = $src_js + Date.now();</script>
 </div>
 EOF;
 }

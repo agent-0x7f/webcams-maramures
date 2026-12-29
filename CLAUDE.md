@@ -19,7 +19,7 @@ There are no tests and no linter beyond PHP's syntax check.
 
 ## Architecture
 
-- `Dockerfile` has two stages: `php:8.3-cli-alpine` runs `php index.php > index.html`, then `nginxinc/nginx-unprivileged` serves it with `css/`, `js/`, the icons and `site.webmanifest` on port 8080, using `nginx.conf`. Files are copied by name, so a new top-level asset needs its own `COPY` line. Because PHP runs only at build time, anything dynamic (such as the `rand=` timestamp `image_cam()` adds to its URL) is frozen into the image.
+- `Dockerfile` has two stages: `php:8.3-cli-alpine` runs `php index.php > index.html`, then `nginxinc/nginx-unprivileged` serves it with `css/`, `js/`, the icons and `site.webmanifest` on port 8080, using `nginx.conf`. Files are copied by name, so a new top-level asset needs its own `COPY` line. Because PHP runs only at build time, anything that must change per visit has to run in the browser, like the `rand=` timestamp `image_cam()` adds to its URL.
 - `index.php` is the whole page: a `<header>`, a `<main>` grid of `<div class="cam">` tiles in display order, and a `<footer>` that links cams which can't be embedded. Adding a cam means adding one tile, which is one of:
   - `image_cam($id, $title, $url)` from `functions.php` (the Șuior MJPEG cams): an `<img>` whose `onerror` hides the tile;
   - `hls_cam($id, $title, $m3u8)` from `functions.php`: a `<video>` plus an inline script;
