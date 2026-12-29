@@ -41,13 +41,21 @@ include 'functions.php';
 
 <?php hls_cam("webcam_bm", "Baia Mare", "https://digilive.rcs-rds.ro/digilivedge/baia_mare_desktop.stream/index.m3u8"); ?>
 
+<?php image_cam("webcam_aeroclub_bm", "Tăuții-Măgherăuș - Aeroclubul Baia Mare", "/cam/aeroclubul-baia-mare.jpg"); ?>
+
 <div class="cam">
     <iframe width=500 height=280 src="https://ignis.maramures.io/player" title="Webcam Vârful Igniș - LIVE" frameborder="0" allow="accelerometer https://www.youtube.com; autoplay https://www.youtube.com; clipboard-write https://www.youtube.com; encrypted-media https://www.youtube.com; gyroscope https://www.youtube.com; picture-in-picture https://www.youtube.com; web-share https://www.youtube.com" allowfullscreen></iframe>
 </div>
 
+<?php image_cam("webcam_izvoare", "Stațiunea Izvoare - Pârtie", "/cam/izvoare-brazi.jpg"); ?>
+
 <?php hls_cam("webcam_izvoare_cora", "Izvoare - Pârtia Cora", "https://w1.webcamromania.ro/partiacora/index.m3u8"); ?>
 
 <?php hls_cam("domeniul_mogosa_lac", "Domeniul Mogoșa - Lac", "https://w2.webcamromania.ro/mmdomeniulmogoslac/index.m3u8"); ?>
+
+<?php image_cam("webcam_cavnic1", "Cavnic - Roata 1", "/cam/cavnic-roata-1.jpg"); ?>
+<?php image_cam("webcam_cavnic2", "Cavnic - Roata 2", "/cam/cavnic-roata-2.jpg"); ?>
+<?php image_cam("webcam_cavnic3", "Cavnic - Roata 3", "/cam/cavnic-roata-3.jpg"); ?>
 
 <div title="Simared - Baraj Firiza" class="cam">
     <iframe width=500 height=280 src="https://rtsp.me/embed/fYstFyAz/" allowfullscreen
@@ -55,15 +63,6 @@ include 'functions.php';
 </div>
 
 </main>
-
-<footer>
-    <p>freecam.ro nu ne permite să afișăm aceste camere direct:</p>
-    <ul>
-        <li><a href="https://www.freecam.ro/aerodromuri/aerodromul-baia-mare">Tăuții-Măgherăuș <small>Aeroclubul Baia Mare</small></a></li>
-        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-brazi-izvoare-maramures">Stațiunea Izvoare <small>Pârtie</small></a></li>
-        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-cavnic">Cavnic <small>Roata 1, 2 și 3</small></a></li>
-    </ul>
-</footer>
 
 <script src="js/hls.min.js"></script>
 </body>

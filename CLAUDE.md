@@ -31,7 +31,6 @@ There are no tests and no linter beyond PHP's syntax check.
 ## Constraints
 
 - Every stream loads straight from the visitor's browser; nothing is proxied. A new HLS source must send CORS headers allowing this origin and must accept a foreign Referer.
-- freecam.ro streams can't be embedded. They are signed, hotlink-protected by Referer, and send CORS headers only to freecam's own origin, and freecam blocked the relay this site used to run. Their cams are links in the footer instead.
 - Keep `Hls.isSupported()` ahead of `canPlayType('application/vnd.apple.mpegurl')` in `functions.php`. Chromium 147+ answers `"maybe"` to that `canPlayType` because of its experimental native HLS, which can fail without firing an `error` event, so the tile would never hide.
 - The Igniș iframe points at `https://ignis.maramures.io/player`, which redirects to YouTube's embed of the current live video, because YouTube's `live_stream?channel=` embed intermittently loads an empty player. Since the redirect changes origin, every `allow` entry must name `https://www.youtube.com`; a bare entry delegates only to ignis's origin. Don't add `<meta name="referrer" content="no-referrer">`: the YouTube embed then fails with a player configuration error.
 
