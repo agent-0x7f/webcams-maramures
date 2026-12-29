@@ -29,29 +29,13 @@ include 'functions.php';
 
 <main>
 
-<div id="webcam_suior_1_wrapper" class="cam">
-    <img alt="Webcam Șuior" title="Șuior"
-         src="https://camsuior1.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000&rand=<?php echo time(); ?>"
-         onerror="document.getElementById('webcam_suior_1_wrapper').style.display = 'none';"/>
-</div>
+<?php image_cam("webcam_suior_1", "Șuior", "https://camsuior1.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000"); ?>
 
-<div id="webcam_suior_2_wrapper" class="cam">
-    <img alt="Webcam Șuior" title="Șuior"
-         src="https://camsuior2.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000&rand=<?php echo time(); ?>"
-         onerror="document.getElementById('webcam_suior_2_wrapper').style.display = 'none';"/>
-</div>
+<?php image_cam("webcam_suior_2", "Șuior", "https://camsuior2.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000"); ?>
 
-<div id="webcam_suior_3_wrapper" class="cam">
-    <img alt="Webcam Șuior" title="Șuior"
-         src="https://camsuior3.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000&rand=<?php echo time(); ?>"
-         onerror="document.getElementById('webcam_suior_3_wrapper').style.display = 'none';"/>
-</div>
+<?php image_cam("webcam_suior_3", "Șuior", "https://camsuior3.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000"); ?>
 
-<div id="webcam_suior_4_wrapper" class="cam">
-    <img alt="Webcam Șuior" title="Șuior"
-         src="https://camsuior4.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000&rand=<?php echo time(); ?>"
-         onerror="document.getElementById('webcam_suior_4_wrapper').style.display = 'none';"/>
-</div>
+<?php image_cam("webcam_suior_4", "Șuior", "https://camsuior4.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000"); ?>
 
 <?php hls_cam("suior_2", "Șuior Cota 1000", "https://w3.webcamromania.ro/partiasuior2/index.m3u8"); ?>
 
