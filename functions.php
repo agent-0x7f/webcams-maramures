@@ -5,7 +5,7 @@ function image_cam($id, $title, $url)
     $title_attr = htmlspecialchars($title, ENT_QUOTES);
     $separator = str_contains($url, '?') ? '&' : '?';
     // nginx fills in the time on each request (SSI)
-    $src_attr = htmlspecialchars($url . $separator . 'rand=', ENT_QUOTES) . "<!--#echo var='msec' -->";
+    $src_attr = htmlspecialchars($url . $separator . 'rand=', ENT_QUOTES) . "<!--#config timefmt='%s' --><!--#echo var='date_gmt' -->";
     echo <<<EOF
 <div id="{$id_attr}_wrapper" class="cam">
     <img alt="Webcam $title_attr" title="$title_attr"
