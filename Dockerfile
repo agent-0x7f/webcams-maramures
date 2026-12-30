@@ -4,7 +4,7 @@ COPY index.php functions.php ./
 COPY css/ css/
 RUN php index.php > index.html
 
-FROM nginxinc/nginx-unprivileged:1.31-alpine-slim
+FROM nginx/nginx-unprivileged:1.31.10-alpine-slim
 COPY --from=build /src/index.html /usr/share/nginx/html/index.html
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
